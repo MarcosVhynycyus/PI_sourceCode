@@ -45,6 +45,8 @@ def cadastrarEmpresa():
         else:
             continue
 
+
+
 def cadastrarPessoa():
     while True:
         ps = str(input("Pessoa física ou pessoa juridica (pf/pj)? "))
@@ -109,9 +111,11 @@ if __name__ == "__main__":
             case 1:
                 cadastrarEmpresa()
             case 2:
-                print("\n//////////////////// EMPRESAS CADASTRADAS ////////////////////")
+                print("\n//////////////////// EMPRESAS CADASTRADAS ////////////////////\n")
+                i = 1
                 for emp in empresas:
-                    print(emp.razao_social)
+                    print(f"{i} - {emp.razao_social}")
+                    i += 1
             case 3:
                 cadastrarPessoa()
             case _:
