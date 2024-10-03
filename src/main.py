@@ -38,8 +38,8 @@ def cadastrarEmpresa():
         if check == "s":
             empresas.append(emp)
             print("\nEmpresa registrada com sucesso!")
-            prosseguir = str(input("\nDeseja cadastrar outra empresa (s/n)? "))
-            if prosseguir == "s":
+            again = str(input("\nDeseja cadastrar outra empresa (s/n)? "))
+            if again == "s":
                 continue
             else:
                 break
@@ -118,6 +118,13 @@ def cadastrarPessoa():
             else:
                 continue
 
+def consultarPessoas():
+    print("\n// PESSOAS CADASTRADAS //\n")
+    i = 1
+    for pess in pessoas:
+        print(f"{i} - {pess.nome_razao_social}")
+        i += 1
+
 if __name__ == "__main__":
     while True:
         menu()
@@ -130,10 +137,6 @@ if __name__ == "__main__":
             case 3:
                 cadastrarPessoa()
             case 4:
-                print("\n// PESSOAS CADASTRADAS //\n")
-                i = 1
-                for pess in pessoas:
-                    print(f"{i} - {pess.nome_razao_social}")
-                    i += 1
+                consultarPessoas()
             case _:
                 break
