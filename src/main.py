@@ -109,7 +109,9 @@ if __name__ == "__main__":
             case 1:
                 cadastrarEmpresa()
             case 2:
-                break
+                print("\n//////////////////// EMPRESAS CADASTRADAS ////////////////////")
+                for emp in empresas:
+                    print(emp.razao_social)
             case 3:
                 cadastrarPessoa()
             case _:
