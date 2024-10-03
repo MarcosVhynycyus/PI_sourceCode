@@ -1,5 +1,5 @@
 from classEmpresa import Empresa
-from classPessoa import Pessoa, PessoaFisica, PessoaJuridica
+from classPessoa import PessoaFisica, PessoaJuridica
 
 def menu():
     print("//////////////////// MENU ////////////////////\n")
