@@ -1,6 +1,18 @@
 from classEmpresa import Empresa
 from classPessoa import Pessoa, PessoaFisica, PessoaJuridica
 
+def menu():
+    print("//////////////////// MENU ////////////////////\n")
+    print(
+        "1 - Cadastro de Empresa \n"
+        "2 - Consultar empresas \n"
+        "3 - Cadastro de Pessoa \n"
+        "4 - Cadastro de Cliente \n"
+        "5 - Consultar Clientes \n"
+        "6 - Lançamentos Finançeiros \n"
+        "7 - Sair \n"
+    )
+
 empresas = []
 
 def cadastrarEmpresa():
@@ -66,7 +78,7 @@ def cadastrarPessoa():
             nrs = str(input("Nome ou razão social: "))
             tc = str(input("Tipo de cadastro (Físico/Jurídico): "))
             nfa = str(input("Nome fantasia ou apelido: "))
-            tp = str(input("Tipo de Pessoa (Física/Jurídica)"))
+            tp = str(input("Tipo de Pessoa (Física/Jurídica)? "))
             ctr = str(input("É contribuinte (s/n)? "))
             edr = str(input("Endereço: "))
             n = int(input("Numero de endereço: "))
@@ -91,16 +103,7 @@ def cadastrarPessoa():
 
 if __name__ == "__main__":
     while True:
-        print("//////////////////// MENU ////////////////////\n")
-        print(
-            "1 - Cadastro de Empresa \n"
-            "2 - Consultar empresas \n"
-            "3 - Cadastro de Pessoa \n"
-            "4 - Cadastro de Cliente \n"
-            "5 - Consultar Clientes \n"
-            "6 - Lançamentos Finançeiros \n"
-            "7 - Sair \n"
-        )
+        menu()
         n = int(input("Selecione uma opção: "))
         match n:
             case 1:
