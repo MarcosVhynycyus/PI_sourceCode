@@ -1,3 +1,0 @@
-# CRIAR OS METODOS PARA AS FUNCIONALIDADES DO SISTEMA AQUI
-if __name__ == "__system__":
-    
