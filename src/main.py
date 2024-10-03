@@ -2,18 +2,19 @@ from classEmpresa import Empresa
 from classPessoa import PessoaFisica, PessoaJuridica
 
 def menu():
-    print("//////////////////// MENU ////////////////////\n")
+    print("\n//////////////////// MENU ////////////////////\n")
     print(
-        "1 - Cadastro de Empresa \n"
+        "1 - Cadastro de empresa \n"
         "2 - Consultar empresas \n"
-        "3 - Cadastro de Pessoa \n"
-        "4 - Cadastro de Cliente \n"
-        "5 - Consultar Clientes \n"
-        "6 - Lançamentos Finançeiros \n"
+        "3 - Cadastro de pessoa \n"
+        "4 - Consultar pessoa \n"
+        "5 - Lançamentos finaceiros \n"
+        "6 - Consultar financeiro \n"
         "7 - Sair \n"
     )
 
 empresas = []
+pessoas = []
 
 def cadastrarEmpresa():
     while True:
@@ -46,7 +47,7 @@ def cadastrarEmpresa():
             continue
 
 def consultarEmpresas():
-    print("\n//////////////////// EMPRESAS CADASTRADAS ////////////////////\n")
+    print("\n// EMPRESAS CADASTRADAS //\n")
     i = 1
     for emp in empresas:
         print(f"{i} - {emp.razao_social}")
@@ -75,14 +76,19 @@ def cadastrarPessoa():
 
             check = str(input("\nOs dados estão corretos (s/n)? "))
             if check == "s":
-                pessoa = PessoaFisica(nrs, tc, nfa, tp, ctr, edr, n, br, cpl, cep, mcp, uf, tel, email, cpf, rg)
+                pessoa = PessoaFisica(tc, nrs, nfa, tp, ctr, edr, n, br, cpl, cep, mcp, uf, tel, email, cpf, rg)
+                pessoas.append(pessoa)
                 print("\nPessoa cadastrada com sucesso!")
-                break
+                again = str(input("Deseja cadastrar mais uma pessoa (s/n)? "))
+                if again == "s":
+                    continue
+                else:
+                    break
             else:
                 continue
 
         else:
-            nrs = str(input("Nome ou razão social: "))
+            nrs = str(input("\nNome ou razão social: "))
             tc = str(input("Tipo de cadastro (Físico/Jurídico): "))
             nfa = str(input("Nome fantasia ou apelido: "))
             tp = str(input("Tipo de Pessoa (Física/Jurídica)? "))
@@ -101,12 +107,16 @@ def cadastrarPessoa():
             
             check = str(input("\nOs dados estão corretos (s/n)? "))
             if check == "s":
-                pessoa = PessoaJuridica(nrs, tc, nfa, tp, ctr, edr, n, br, cpl, cep, mcp, uf, tel, email, cnpj, ie)
+                pessoa = PessoaJuridica(tc, nrs, nfa, tp, ctr, edr, n, br, cpl, cep, mcp, uf, tel, email, cnpj, ie)
+                pessoas.append(pessoa)
                 print("\nPessoa cadastrada com sucesso!")
-                break
+                again = str(input("Deseja cadastrar mais uma pessoa (s/n)? "))
+                if again == "s":
+                    continue
+                else:
+                    break
             else:
                 continue
-
 
 if __name__ == "__main__":
     while True:
@@ -119,5 +129,11 @@ if __name__ == "__main__":
                 consultarEmpresas()
             case 3:
                 cadastrarPessoa()
+            case 4:
+                print("\n// PESSOAS CADASTRADAS //\n")
+                i = 1
+                for pess in pessoas:
+                    print(f"{i} - {pess.nome_razao_social}")
+                    i += 1
             case _:
                 break
