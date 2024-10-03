@@ -45,7 +45,12 @@ def cadastrarEmpresa():
         else:
             continue
 
-
+def consultarEmpresas():
+    print("\n//////////////////// EMPRESAS CADASTRADAS ////////////////////\n")
+    i = 1
+    for emp in empresas:
+        print(f"{i} - {emp.razao_social}")
+        i += 1
 
 def cadastrarPessoa():
     while True:
@@ -111,11 +116,7 @@ if __name__ == "__main__":
             case 1:
                 cadastrarEmpresa()
             case 2:
-                print("\n//////////////////// EMPRESAS CADASTRADAS ////////////////////\n")
-                i = 1
-                for emp in empresas:
-                    print(f"{i} - {emp.razao_social}")
-                    i += 1
+                consultarEmpresas()
             case 3:
                 cadastrarPessoa()
             case _:
