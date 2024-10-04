@@ -26,13 +26,13 @@ class ContasReceber(LancamentoFinanceiro):
 
     def get_informacao(self):
         # Retorna informações específicas do lançamento de contas a receber
-        return {
-            "empresa": self.empresa.razao_social,
-            "tipo": self.tipo,
-            "num_documento": self.num_documento,
-            "valor": self.valor,
-            "cliente": self.cliente.nome_razao_social
-        }
+        print (
+            f"Empresa: {self.empresa}\n"
+            f"Tipo: {self.tipo}\n"
+            f"Num do documento: {self.num_documento}\n"
+            f"Valor: {self.valor}\n"
+            #f"cliente: {self.cliente.nome_razao_social}\n"
+        )
 
 # Classe para contas a pagar, herda de LancamentoFinanceiro
 class ContasPagar(LancamentoFinanceiro):
@@ -43,10 +43,10 @@ class ContasPagar(LancamentoFinanceiro):
 
     def get_informacao(self):
         # Retorna informações específicas do lançamento de contas a pagar
-        return {
-            "empresa": self.empresa.razao_social,
-            "tipo": self.tipo,
-            "num_documento": self.num_documento,
-            "valor": self.valor,
-            "fornecedor": self.fornecedor.nome_razao_social
-        }
+        print (
+            f"Empresa: {self.empresa}\n"
+            f"Tipo: {self.tipo}\n"
+            f"Num do Documento: {self.num_documento}\n"
+            f"Valor: {self.valor}\n"
+            #f"fornecedor: {self.fornecedor.nome_razao_social}\n"
+        )

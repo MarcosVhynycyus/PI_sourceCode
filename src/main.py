@@ -1,5 +1,6 @@
 from classEmpresa import Empresa
 from classPessoa import PessoaFisica, PessoaJuridica
+from classLancamentosFinanceiros import ContasPagar,ContasReceber
 
 def menu():
     print("\n//////////////////// MENU ////////////////////\n")
@@ -15,6 +16,7 @@ def menu():
 
 empresas = []
 pessoas = []
+lancamentos = []
 
 def cadastrarEmpresa():
     while True:
@@ -47,7 +49,7 @@ def cadastrarEmpresa():
             continue
 
 def consultarEmpresas():
-    print("\n// EMPRESAS CADASTRADAS //\n")
+    print("\n// EMPRESAS CADASTRADAS //")
     i = 1
     for emp in empresas:
         print(f"{i} - {emp.razao_social}")
@@ -55,7 +57,7 @@ def consultarEmpresas():
 
 def cadastrarPessoa():
     while True:
-        ps = str(input("Pessoa física ou pessoa juridica (pf/pj)? "))
+        ps = str(input("\nPessoa física ou pessoa juridica (pf/pj)? "))
         if ps == "pf":
             nrs = str(input("\nNome ou razão social: "))
             tc = str(input("Tipo de cadastro (Físico/Jurídico): "))
@@ -125,6 +127,53 @@ def consultarPessoas():
         print(f"{i} - {pess.nome_razao_social}")
         i += 1
 
+def lancarContas():
+    while True:
+        print("\n// DIGITE OS DADOS DOS LANÇAMENTOS //")
+        c = str(input("\nContas a pagar ou a receber (cp/cr)? "))
+        if c == "cp":
+            emp = str(input("\nEmpresa: "))
+            tipo = str(input("Tipo: "))
+            ndoc = int(input("Numero da documentação: "))
+            dm = str(input("Data de movimentação: "))
+            dv = str(input("Data de vencimento: "))
+            valor = float(input("Valor: "))
+            dp = str(input("Data de pagamento: "))
+            fn = str(input("Fornecedor: "))
+            lanc = ContasPagar(emp, tipo, ndoc, dm, dv, valor, dp, fn)
+            lancamentos.append(lanc)
+            print("\nDados lançados!")
+            again = str(input("\nAdicionar mais lançamentos (s/n)? "))
+            if again == "s":
+                continue
+            else:
+                break
+        else:
+            emp = str(input("\nEmpresa: "))
+            tipo = str(input("Tipo: "))
+            ndoc = int(input("Numero da documentação: "))
+            dm = str(input("Data de movimentação: "))
+            dv = str(input("Data de vencimento: "))
+            valor = float(input("Valor: "))
+            dp = str(input("Data de pagamento: "))
+            cl = str(input("Cliente: "))
+            lanc = ContasReceber(emp, tipo, ndoc, dm, dv, valor, dp, cl)
+            lancamentos.append(lanc)
+            print("\nDados lançados!")
+            again = str(input("\nAdicionar mais lançamentos (s/n)? "))
+            if again == "s":
+                continue
+            else:
+                break
+
+def consultarContas():
+    print("\n// LANÇAMENTOS //")
+    i = 1
+    for l in lancamentos:
+        print(f"\nLançamento n - {i}\n")
+        l.get_informacao()
+        i += 1
+
 if __name__ == "__main__":
     while True:
         menu()
@@ -138,5 +187,9 @@ if __name__ == "__main__":
                 cadastrarPessoa()
             case 4:
                 consultarPessoas()
+            case 5:
+                lancarContas()
+            case 6:
+                consultarContas()
             case _:
                 break
