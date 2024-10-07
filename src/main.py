@@ -193,3 +193,4 @@ if __name__ == "__main__":
                 consultarContas()
             case _:
                 break
+            #teste
