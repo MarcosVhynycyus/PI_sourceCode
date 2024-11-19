@@ -6,6 +6,12 @@ class Usuario:
         self.__login = login
         self.__senha = senha
 
+    def validarLogin(self):
+        pass
+
+    def validarSenha(self):
+        pass
+
     def getLicenca(self):
         return self.__licenca
 
