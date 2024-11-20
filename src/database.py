@@ -1,5 +1,5 @@
-import mysql.connector
-from mysql.connector import Error
+import pymysql
+from pymysql.err import MySQLError
 
 class Database:
     def __init__(self, host='localhost', user='root', password='admin', database='hitsys_db'):
@@ -10,18 +10,17 @@ class Database:
 
     def conectar(self):
         try:
-            conexao = mysql.connector.connect(
+            conexao = pymysql.connect(
                 host=self.host,
                 user=self.user,
                 password=self.password,
                 database=self.database
             )
-            if conexao.is_connected():
-                return conexao
-        except Error as e:
+            return conexao
+        except MySQLError as e:
             print(f"Erro ao conectar ao banco de dados: {e}")
             return None
 
     def desconectar(self, conexao):
-        if conexao.is_connected():
+        if conexao:
             conexao.close()
