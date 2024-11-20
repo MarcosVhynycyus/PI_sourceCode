@@ -35,6 +35,12 @@ class PessoaFisica(Pessoa):
     def get_documento(self):
         # Retorna o CPF como documento da pessoa física
         return self.cpf
+    
+    def cadastrarPessoa(self):
+        pass
+
+    def consultarPessoa(self):
+        pass
 
 # Classe que representa uma pessoa jurídica, herda de Pessoa
 class PessoaJuridica(Pessoa):
@@ -47,3 +53,9 @@ class PessoaJuridica(Pessoa):
     def get_documento(self):
         # Retorna o CNPJ como documento da pessoa jurídica
         return self.cnpj
+    
+    def cadastrarPessoa(self):
+        pass
+
+    def consultarPessoa(self):
+        pass
