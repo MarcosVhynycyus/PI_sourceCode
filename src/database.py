@@ -2,7 +2,7 @@ import mysql.connector
 from mysql.connector import Error
 
 class Database:
-    def __init__(self, host='localhost', user='root', password='1234', database='hitsys_db'):
+    def __init__(self, host='localhost', user='root', password='admin', database='hitsys_db'):
         self.host = host
         self.user = user
         self.password = password
@@ -25,4 +25,3 @@ class Database:
     def desconectar(self, conexao):
         if conexao.is_connected():
             conexao.close()
-
