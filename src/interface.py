@@ -18,27 +18,34 @@ class Interface:
         print("3. Menu Financeiro") 
         print("4. Sair")
 
-    def main():
+    def main(self):
         while True:
-            main_menu()
-            escolha = input("Escolha uma opção: ")
 
-            if escolha == '1':
-                pessoa = obter_dados_pessoa()
-                pessoa.cadastrarPessoa()
-            elif escolha == '2':
-                Pessoas.selecionarPessoas()
-            elif escolha == '3':
-                pessoa_id = int(input("ID da Pessoa a ser editada: "))
-                pessoa = obter_dados_pessoa()
-                pessoa.editarPessoa(pessoa_id)
-            elif escolha == '4':
-                pessoa_id = int(input("ID da Pessoa a ser deletada: "))
-                Pessoas.deletarPessoa(pessoa_id)
-            elif escolha == '5':
-                break
-            else:
-                print("Opção inválida, tente novamente.")
+            self.main_menu()
+            escolha = input("Escolha uma opção: ")
+            
+            match escolha:
+                case 1:
+                    pessoa = obter_dados_pessoa()
+                    pessoa.cadastrarPessoa()
+
+                case 2:
+                    Pessoas.selecionarPessoas()
+
+                case 3:
+                    pessoa_id = int(input("ID da Pessoa a ser editada: "))
+                    pessoa = obter_dados_pessoa()
+                    pessoa.editarPessoa(pessoa_id)
+
+                case 4:
+                    pessoa_id = int(input("ID da Pessoa a ser deletada: "))
+                    Pessoas.deletarPessoa(pessoa_id)
+
+                case 5:
+                    break
+
+                case _:
+                    print("Opção inválida, tente novamente.")
 
 
 if __name__ == "__main__":
