@@ -1,7 +1,8 @@
-from classUsuarios import Usuarios
-from classEmpresas import Empresas
-from classPessoas import Pessoas
-from classLancamentosFinanceiros import LancamentosFinanceiros
+from model.entities.classEmpresas import Empresas
+from model.entities.classLancamentosFinanceiros import LancamentosFinanceiros
+from model.entities.classPessoas import Pessoas
+from model.entities.classUsuarios import Usuarios
+
 
 class Interface:
 

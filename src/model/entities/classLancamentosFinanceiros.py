@@ -1,4 +1,4 @@
-from database import Database
+from model.database.database import Database
 
 class LancamentosFinanceiros:
     def __init__(self, idEmpresa, idPessoa, tipo, num_documento, data_movimento, data_vecto, valor, data_pagamento):

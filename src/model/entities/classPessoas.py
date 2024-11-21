@@ -1,4 +1,4 @@
-from database import Database
+from model.database.database import Database
 
 
 class Pessoas:

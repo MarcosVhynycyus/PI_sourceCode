@@ -1,4 +1,4 @@
-from interface import Interface
+from model.interface.interface import Interface
 
 def main():
     print("Bem-vindo ao HITSYS!")

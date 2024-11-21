@@ -1,4 +1,4 @@
-from database import Database
+from model.database.database import Database
 
 class Empresas:
     def __init__(self, razao_social, cnpj, logradouro, bairro, n, complemento, cep, municipio, uf, telefone):
