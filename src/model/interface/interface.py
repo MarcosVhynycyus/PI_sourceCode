@@ -146,7 +146,7 @@ class Interface:
     def main_menu_empresas():
         while True:
             curses.wrapper(Interface.menu_empresas)
-            escolha = curses.wrapper(Interface.menu_empresas())
+            escolha = curses.wrapper(Interface.menu_empresas)
 
             if escolha == 1:
                 empresa = Interface.obter_dados_empresa()
