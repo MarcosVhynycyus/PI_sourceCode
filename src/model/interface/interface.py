@@ -1,3 +1,4 @@
+import curses
 from model.entities.classEmpresas import Empresas
 from model.entities.classLancamentosFinanceiros import LancamentosFinanceiros
 from model.entities.classPessoas import Pessoas
@@ -8,24 +9,67 @@ class Interface:
 
     @staticmethod
     def login():
-        login = input("Login (email): ")
-        senha = input("Senha: ")
-        if Usuarios.verificarLogin(login, senha):
-            print("//////// HITSYS ////////")
+        while True:
+            login = input("Login (email): ")
+            senha = input("Senha: ")
+            if Usuarios.verificarLogin(login, senha):
+                print("//////// HITSYS ////////")
+                break
+            else:
+                print("Reescreva as credenciais.")
 
     # MENU PRINCIPAL
     @staticmethod
-    def main_menu():
-        print("1. Menu Empresas") 
-        print("2. Menu Pessoas") 
-        print("3. Menu Financeiro") 
-        print("4. Sair")
+    def main_menu(stdscr):
+        # Configurações iniciais do curses
+        curses.curs_set(0)
+        curses.start_color()
+        curses.init_pair(1, curses.COLOR_BLACK, curses.COLOR_WHITE)
+
+        # Opções do menu
+        options = ["Empresa", "Pessoa", "Financeiro", "Sair"]
+        current_option = 0
+
+        while True:
+            # Limpa a tela
+            stdscr.clear()
+
+            # Calcula o tamanho da tela para centralizar
+            height, width = stdscr.getmaxyx()
+            title = "HITSYS"
+            title_x = (width - len(title)) // 2
+
+            # Exibe o título
+            stdscr.addstr(0, title_x, title, curses.A_BOLD)
+
+            # Exibe as opções do menu
+            for idx, option in enumerate(options):
+                x = (width - len(option)) // 2
+                y = idx + 2  # Abaixo do título
+                if idx == current_option:
+                    stdscr.addstr(y, x, option, curses.color_pair(1))
+                else:
+                    stdscr.addstr(y, x, option)
+
+            # Atualiza a tela
+            stdscr.refresh()
+
+            # Captura a entrada do usuário
+            key = stdscr.getch()
+
+            # Navegação
+            if key == curses.KEY_UP and current_option > 0:
+                current_option -= 1
+            elif key == curses.KEY_DOWN and current_option < len(options) - 1:
+                current_option += 1
+            elif key == ord('\n'):  # Enter para selecionar
+                return current_option + 1  # Retorna o índice da opção + 1
 
     @staticmethod
     def main():
         while True:
-            Interface.main_menu()
-            escolha = input("Escolha uma opção: ")
+            curses.wrapper(Interface.main_menu)
+            escolha = curses.wrapper(Interface.main_menu)
 
             if escolha == '1':
                 Interface.main_menu_empresas()

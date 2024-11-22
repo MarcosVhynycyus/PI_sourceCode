@@ -32,7 +32,7 @@ class Usuarios:
         if resultado:
             senha_provida = Usuarios(None, login, senha).get_(senha)
             if resultado[0] == senha_provida:
-                print("Login bem-sucedido! Continuando no sistema...")
+                print("Login bem-sucedido!")
                 return True
             else:
                 print("Senha incorreta.")

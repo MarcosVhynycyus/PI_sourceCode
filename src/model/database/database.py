@@ -16,7 +16,6 @@ class Database:
                 password=self.password,
                 database=self.database
             )
-            print("Conexão ao banco de dados bem-sucedida!")
             return conexao
         except MySQLError as e:
             print(f"Erro ao conectar ao banco de dados: {e}")
@@ -25,7 +24,6 @@ class Database:
     def desconectar(self, conexao):
         if conexao:
             conexao.close()
-            print("Conexão ao banco de dados encerrada.")
 
 # Exemplo de uso da classe Database
 if __name__ == "__main__":
