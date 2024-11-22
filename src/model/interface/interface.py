@@ -71,16 +71,15 @@ class Interface:
             curses.wrapper(Interface.main_menu)
             escolha = curses.wrapper(Interface.main_menu)
 
-            if escolha == '1':
-                Interface.main_menu_empresas()
-            elif escolha == '2':
-                Interface.main_menu_pessoas()
-            elif escolha == '3':
-                Interface.main_menu_financeiro()
-            elif escolha == '4':
-                break
-            else:
-                print("Opção inválida, tente novamente.")
+            match escolha:
+                case 1:
+                    Interface.main_menu_empresas()
+                case 2:
+                    Interface.main_menu_pessoas()
+                case 3:
+                    Interface.main_menu_financeiro()
+                case 4:
+                    break
 
     # MENU EMPRESAS
     @staticmethod
