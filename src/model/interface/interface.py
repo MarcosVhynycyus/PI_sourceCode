@@ -83,13 +83,51 @@ class Interface:
 
     # MENU EMPRESAS
     @staticmethod
-    def menu_empresas():
-        print("1. Cadastrar Empresa")
-        print("2. Selecionar Empresas")
-        print("3. Editar Empresa")
-        print("4. Deletar Empresa")
-        print("5. Sair")
+    def menu_empresas(stdscr):
+        # Configurações iniciais do curses
+        curses.curs_set(0)
+        curses.start_color()
+        curses.init_pair(1, curses.COLOR_BLACK, curses.COLOR_WHITE)
 
+        # Opções do menu
+        options = ["Cadastrar Empresa", "Selecionar Empresa", "Editar Empresa", "Deletar Empresa", "Sair"]
+        current_option = 0
+
+        while True:
+            # Limpa a tela
+            stdscr.clear()
+
+            # Calcula o tamanho da tela para centralizar
+            height, width = stdscr.getmaxyx()
+            title = "MENU EMPRESA"
+            title_x = (width - len(title)) // 2
+
+            # Exibe o título
+            stdscr.addstr(0, title_x, title, curses.A_BOLD)
+
+            # Exibe as opções do menu
+            for idx, option in enumerate(options):
+                x = (width - len(option)) // 2
+                y = idx + 2  # Abaixo do título
+                if idx == current_option:
+                    stdscr.addstr(y, x, option, curses.color_pair(1))
+                else:
+                    stdscr.addstr(y, x, option)
+
+            # Atualiza a tela
+            stdscr.refresh()
+
+            # Captura a entrada do usuário
+            key = stdscr.getch()
+
+            # Navegação
+            if key == curses.KEY_UP and current_option > 0:
+                current_option -= 1
+            elif key == curses.KEY_DOWN and current_option < len(options) - 1:
+                current_option += 1
+            elif key == ord('\n'):  # Enter para selecionar
+                return current_option + 1  # Retorna o índice da opção + 1
+            
     @staticmethod
     def obter_dados_empresa():
         razao_social = input("Razão Social: ")
@@ -107,26 +145,24 @@ class Interface:
     @staticmethod
     def main_menu_empresas():
         while True:
-            Interface.menu_empresas()
-            escolha = input("Escolha uma opção: ")
+            curses.wrapper(Interface.menu_empresas)
+            escolha = curses.wrapper(Interface.menu_empresas())
 
-            if escolha == '1':
+            if escolha == 1:
                 empresa = Interface.obter_dados_empresa()
                 empresa.cadastrarEmpresa()
-            elif escolha == '2':
+            elif escolha == 2:
                 Empresas.selecionarEmpresas()
-            elif escolha == '3':
+            elif escolha == 3:
                 empresa_id = int(input("ID da Empresa a ser editada: "))
                 empresa = Interface.obter_dados_empresa()
                 empresa.editarEmpresa(empresa_id)
-            elif escolha == '4':
+            elif escolha == 4:
                 empresa_id = int(input("ID da Empresa a ser deletada: "))
                 Empresas.deletarEmpresa(empresa_id)
-            elif escolha == '5':
+            elif escolha == 5:
                 break
-            else:
-                print("Opção inválida, tente novamente.")
-
+            
     # MENU PESSOAS
     @staticmethod
     def menu_pessoas():
