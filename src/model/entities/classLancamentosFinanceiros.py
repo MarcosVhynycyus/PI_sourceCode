@@ -37,7 +37,7 @@ class LancamentosFinanceiros:
         db = Database()
         conexao = db.conectar()
         cursor = conexao.cursor()
-        sql = "UPDATE lancamentosfinanceiros SET idEmpresa=%s, idPessoa=%s, tipo=%s, num_documento=%s, data_movimento=%s, data_vecto=%s, valor=%s, data_pagamento=%s WHERE id=%s"
+        sql = "UPDATE lancamentosfinanceiros SET idEmpresa=%s, idPessoa=%s, idTipoLancamento=%s, numdoc=%s, data_movimento=%s, data_vecto=%s, valor=%s, data_pagamento=%s WHERE id=%s"
         valores = (self.idEmpresa, self.idPessoa, self.tipo, self.num_documento, self.data_movimento, self.data_vecto, self.valor, self.data_pagamento, lancamento_id)
         cursor.execute(sql, valores)
         conexao.commit()
