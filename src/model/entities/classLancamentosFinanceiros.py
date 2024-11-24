@@ -15,7 +15,7 @@ class LancamentosFinanceiros:
         db = Database()
         conexao = db.conectar()
         cursor = conexao.cursor()
-        sql = "INSERT INTO lancamentos_financeiros (idEmpresa, idPessoa, tipo, num_documento, data_movimento, data_vecto, valor, data_pagamento) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)"
+        sql = "INSERT INTO lancamentosfinanceiros (idEmpresa, idPessoa, tipo, num_documento, data_movimento, data_vecto, valor, data_pagamento) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)"
         valores = (self.idEmpresa, self.idPessoa, self.tipo, self.num_documento, self.data_movimento, self.data_vecto, self.valor, self.data_pagamento)
         cursor.execute(sql, valores)
         conexao.commit()
@@ -27,7 +27,7 @@ class LancamentosFinanceiros:
         db = Database()
         conexao = db.conectar()
         cursor = conexao.cursor()
-        cursor.execute("SELECT * FROM lancamentos_financeiros")
+        cursor.execute("SELECT * FROM lancamentosfinanceiros")
         resultados = cursor.fetchall()
         for linha in resultados:
             print(linha)
@@ -37,7 +37,7 @@ class LancamentosFinanceiros:
         db = Database()
         conexao = db.conectar()
         cursor = conexao.cursor()
-        sql = "UPDATE lancamentos_financeiros SET idEmpresa=%s, idPessoa=%s, tipo=%s, num_documento=%s, data_movimento=%s, data_vecto=%s, valor=%s, data_pagamento=%s WHERE id=%s"
+        sql = "UPDATE lancamentosfinanceiros SET idEmpresa=%s, idPessoa=%s, tipo=%s, num_documento=%s, data_movimento=%s, data_vecto=%s, valor=%s, data_pagamento=%s WHERE id=%s"
         valores = (self.idEmpresa, self.idPessoa, self.tipo, self.num_documento, self.data_movimento, self.data_vecto, self.valor, self.data_pagamento, lancamento_id)
         cursor.execute(sql, valores)
         conexao.commit()
@@ -49,7 +49,7 @@ class LancamentosFinanceiros:
         db = Database()
         conexao = db.conectar()
         cursor = conexao.cursor()
-        sql = "DELETE FROM lancamentos_financeiros WHERE id=%s"
+        sql = "DELETE FROM lancamentosfinanceiros WHERE id=%s"
         cursor.execute(sql, (lancamento_id,))
         conexao.commit()
         print("Lançamento financeiro deletado com sucesso!")
