@@ -1,4 +1,5 @@
 import curses
+import os
 from model.entities.classEmpresas import Empresas
 from model.entities.classLancamentosFinanceiros import LancamentosFinanceiros
 from model.entities.classPessoas import Pessoas
@@ -13,9 +14,10 @@ class Interface:
             login = input("Login (email): ")
             senha = input("Senha: ")
             if Usuarios.verificarLogin(login, senha):
-                print("//////// HITSYS ////////")
+                Interface.limpar_tela()
                 break
             else:
+                Interface.limpar_tela()
                 print("Reescreva as credenciais.")
 
     # MENU PRINCIPAL
@@ -340,3 +342,7 @@ class Interface:
                 break
             else:
                 print("Opção inválida, tente novamente.")
+    
+    def limpar_tela():
+        comando = 'cls' if os.name == 'nt' else 'clear'
+        os.system(comando)
