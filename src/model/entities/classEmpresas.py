@@ -17,8 +17,8 @@ class Empresas:
         db = Database()
         conexao = db.conectar()
         cursor = conexao.cursor()
-        sql = "INSERT INTO empresas (razao_social, cnpj, logradouro, bairro, n, complemento, cep, municipio, uf, telefone) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
-        valores = (self.razao_social, self.cnpj, self.logradouro, self.bairro, self.n, self.complemento, self.cep, self.municipio, self.uf, self.telefone)
+        sql = "INSERT INTO empresas (razao_social, cnpj, logradouro, bairro, n, complemento, cep, municipio, uf, telefone, idUsuario) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
+        valores = (self.razao_social, self.cnpj, self.logradouro, self.bairro, self.n, self.complemento, self.cep, self.municipio, self.uf, self.telefone, 1)
         cursor.execute(sql, valores)
         conexao.commit()
         print("Empresa cadastrada com sucesso!")
