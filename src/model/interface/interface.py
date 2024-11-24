@@ -165,12 +165,51 @@ class Interface:
             
     # MENU PESSOAS
     @staticmethod
-    def menu_pessoas():
-        print("1. Cadastrar Pessoa")
-        print("2. Selecionar Pessoas")
-        print("3. Editar Pessoa")
-        print("4. Deletar Pessoa")
-        print("5. Sair")
+    def menu_pessoas(stdscr):
+        # Configurações iniciais do curses
+        curses.curs_set(0)
+        curses.start_color()
+        curses.init_pair(1, curses.COLOR_BLACK, curses.COLOR_WHITE)
+
+        # Opções do menu
+        options = ["Cadastrar Pessoa", "Selecionar Pessoa", "Atualizar Pessoas", "Deletar Pessoa", "Sair"]
+        current_option = 0
+
+        while True:
+            # Limpa a tela
+            stdscr.clear()
+
+            # Calcula o tamanho da tela para centralizar
+            height, width = stdscr.getmaxyx()
+            title = "Menu Pessoas"
+            title_x = (width - len(title)) // 2
+
+            # Exibe o título
+            stdscr.addstr(0, title_x, title, curses.A_BOLD)
+
+            # Exibe as opções do menu
+            for idx, option in enumerate(options):
+                x = (width - len(option)) // 2
+                y = idx + 2  # Abaixo do título
+                if idx == current_option:
+                    stdscr.addstr(y, x, option, curses.color_pair(1))
+                else:
+                    stdscr.addstr(y, x, option)
+
+            # Atualiza a tela
+            stdscr.refresh()
+
+            # Captura a entrada do usuário
+            key = stdscr.getch()
+
+            # Navegação
+            if key == curses.KEY_UP and current_option > 0:
+                current_option -= 1
+            elif key == curses.KEY_DOWN and current_option < len(options) - 1:
+                current_option += 1
+            elif key == ord('\n'):  # Enter para selecionar
+                return current_option + 1  # Retorna o índice da opção + 1
+
 
     @staticmethod
     def obter_dados_pessoa():
@@ -191,34 +230,72 @@ class Interface:
     @staticmethod
     def main_menu_pessoas():
         while True:
-            Interface.menu_pessoas()
-            escolha = input("Escolha uma opção: ")
+            curses.wrapper(Interface.menu_pessoas)
+            escolha = curses.wrapper(Interface.menu_pessoas)
 
-            if escolha == '1':
+            if escolha == 1:
                 pessoa = Interface.obter_dados_pessoa()
                 pessoa.cadastrarPessoa()
-            elif escolha == '2':
+            elif escolha == 2:
                 Pessoas.selecionarPessoas()
-            elif escolha == '3':
+            elif escolha == 3:
                 pessoa_id = int(input("ID da Pessoa a ser editada: "))
                 pessoa = Interface.obter_dados_pessoa()
                 pessoa.editarPessoa(pessoa_id)
-            elif escolha == '4':
+            elif escolha == 4:
                 pessoa_id = int(input("ID da Pessoa a ser deletada: "))
                 Pessoas.deletarPessoa(pessoa_id)
-            elif escolha == '5':
+            elif escolha == 5:
                 break
             else:
                 print("Opção inválida, tente novamente.")
 
     # MENU FINANCEIRO
     @staticmethod
-    def menu_financeiro():
-        print("1. Cadastrar Lançamento Financeiro")
-        print("2. Selecionar Lançamentos Financeiros")
-        print("3. Editar Lançamento Financeiro")
-        print("4. Deletar Lançamento Financeiro")
-        print("5. Sair")
+    def menu_financeiro(stdscr):
+        # Configurações iniciais do curses
+        curses.curs_set(0)
+        curses.start_color()
+        curses.init_pair(1, curses.COLOR_BLACK, curses.COLOR_WHITE)
+
+        # Opções do menu
+        options = ["Cadastrar Lançamento Finaceiro", "Selecionar Lançamento Financeiro", "Editar Lançamento Financeiro", "Deletar Lançamento Finaceiro", "Sair"]
+        current_option = 0
+
+        while True:
+            # Limpa a tela
+            stdscr.clear()
+
+            # Calcula o tamanho da tela para centralizar
+            height, width = stdscr.getmaxyx()
+            title = "Menu Finaceiro"
+            title_x = (width - len(title)) // 2
+
+            # Exibe o título
+            stdscr.addstr(0, title_x, title, curses.A_BOLD)
+
+            # Exibe as opções do menu
+            for idx, option in enumerate(options):
+                x = (width - len(option)) // 2
+                y = idx + 2  # Abaixo do título
+                if idx == current_option:
+                    stdscr.addstr(y, x, option, curses.color_pair(1))
+                else:
+                    stdscr.addstr(y, x, option)
+
+            # Atualiza a tela
+            stdscr.refresh()
+
+            # Captura a entrada do usuário
+            key = stdscr.getch()
+
+            # Navegação
+            if key == curses.KEY_UP and current_option > 0:
+                current_option -= 1
+            elif key == curses.KEY_DOWN and current_option < len(options) - 1:
+                current_option += 1
+            elif key == ord('\n'):  # Enter para selecionar
+                return current_option + 1  # Retorna o índice da opção + 1
 
     @staticmethod
     def obter_dados_lancamento():
@@ -235,22 +312,22 @@ class Interface:
     @staticmethod
     def main_menu_financeiro():
         while True:
-            Interface.menu_financeiro()
-            escolha = input("Escolha uma opção: ")
+            curses.wrapper(Interface.menu_financeiro)
+            escolha = curses.wrapper(Interface.menu_financeiro)
 
-            if escolha == '1':
+            if escolha == 1:
                 lancamento = Interface.obter_dados_lancamento()
                 lancamento.cadastrarLancamento()
-            elif escolha == '2':
+            elif escolha == 2:
                 LancamentosFinanceiros.selecionarLancamentos()
-            elif escolha == '3':
+            elif escolha == 3:
                 lancamento_id = int(input("ID do Lançamento a ser editado: "))
                 lancamento = Interface.obter_dados_lancamento()
                 lancamento.editarLancamento(lancamento_id)
-            elif escolha == '4':
+            elif escolha == 4:
                 lancamento_id = int(input("ID do Lançamento a ser deletado: "))
                 LancamentosFinanceiros.deletarLancamento(lancamento_id)
-            elif escolha == '5':
+            elif escolha == 5:
                 break
             else:
                 print("Opção inválida, tente novamente.")
