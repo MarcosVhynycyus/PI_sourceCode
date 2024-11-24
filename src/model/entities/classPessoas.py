@@ -22,9 +22,9 @@ class Pessoas:
         db = Database()
         conexao = db.conectar()
         cursor = conexao.cursor()
-        sql = "INSERT INTO pessoas (razao_social, tipo_cadastro, tipo_pessoa, cnpj_cpf, logradouro, bairro, n, complemento, cep, municipio, uf, telefone) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
+        sql = "INSERT INTO pessoas (razao_social, tipo_cadastro, tipo_pessoa, cnpj_cpf, logradouro, bairro, n, complemento, cep, municipio, uf, telefone, idUsuario) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
         valores = (self.razao_social, self.tipo_cadastro, self.tipo_pessoa, self.cnpj_cpf, self.logradouro,
-                   self.bairro, self.n, self.complemento, self.cep, self.municipio, self.uf, self.telefone)
+                   self.bairro, self.n, self.complemento, self.cep, self.municipio, self.uf, self.telefone, 1)
         cursor.execute(sql, valores)
         conexao.commit()
         print("Pessoa cadastrada com sucesso!")
