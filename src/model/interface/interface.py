@@ -152,7 +152,10 @@ class Interface:
                 empresa = Interface.obter_dados_empresa()
                 empresa.cadastrarEmpresa()
             elif escolha == 2:
-                Empresas.selecionarEmpresas()
+                while True:
+                    Empresas.selecionarEmpresas()
+                    enter = input("\n Aperte ENTER para voltar.")
+                    break
             elif escolha == 3:
                 empresa_id = int(input("ID da Empresa a ser editada: "))
                 empresa = Interface.obter_dados_empresa()
@@ -237,7 +240,10 @@ class Interface:
                 pessoa = Interface.obter_dados_pessoa()
                 pessoa.cadastrarPessoa()
             elif escolha == 2:
-                Pessoas.selecionarPessoas()
+                while True:
+                    Pessoas.selecionarPessoas()
+                    enter = input("\n Aperte ENTER para voltar.")
+                    break
             elif escolha == 3:
                 pessoa_id = int(input("ID da Pessoa a ser editada: "))
                 pessoa = Interface.obter_dados_pessoa()
@@ -319,7 +325,10 @@ class Interface:
                 lancamento = Interface.obter_dados_lancamento()
                 lancamento.cadastrarLancamento()
             elif escolha == 2:
-                LancamentosFinanceiros.selecionarLancamentos()
+                while True:
+                    LancamentosFinanceiros.selecionarLancamentos()
+                    enter = input("\n Aperte ENTER para voltar.")
+                    break
             elif escolha == 3:
                 lancamento_id = int(input("ID do Lançamento a ser editado: "))
                 lancamento = Interface.obter_dados_lancamento()
