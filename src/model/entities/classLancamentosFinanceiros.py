@@ -15,8 +15,8 @@ class LancamentosFinanceiros:
         db = Database()
         conexao = db.conectar()
         cursor = conexao.cursor()
-        sql = "INSERT INTO lancamentosfinanceiros (idEmpresa, idPessoa, tipo, num_documento, data_movimento, data_vecto, valor, data_pagamento) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)"
-        valores = (self.idEmpresa, self.idPessoa, self.tipo, self.num_documento, self.data_movimento, self.data_vecto, self.valor, self.data_pagamento)
+        sql = "INSERT INTO lancamentosfinanceiros (idEmpresa, idPessoa, idTipoLancamento, numdoc, data_movimento, data_vecto, valor, data_pagamento, idUsuario) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)"
+        valores = (self.idEmpresa, self.idPessoa, self.tipo, self.num_documento, self.data_movimento, self.data_vecto, self.valor, self.data_pagamento, 1)
         cursor.execute(sql, valores)
         conexao.commit()
         print("Lançamento financeiro cadastrado com sucesso!")

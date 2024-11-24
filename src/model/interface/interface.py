@@ -309,7 +309,7 @@ class Interface:
     def obter_dados_lancamento():
         idEmpresa = int(input("ID da Empresa: "))
         idPessoa = int(input("ID da Pessoa: "))
-        tipo = input("Tipo de Lançamento (receber/pagar): ")
+        tipo = int(input("Tipo de Lançamento (CREDITO -> 1 / DEBITO -> 2): "))
         num_documento = input("Número do Documento: ")
         data_movimento = input("Data do Movimento (YYYY-MM-DD): ")
         data_vecto = input("Data de Vencimento (YYYY-MM-DD): ")
