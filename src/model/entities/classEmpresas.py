@@ -39,7 +39,7 @@ class Empresas:
         db = Database()
         conexao = db.conectar()
         cursor = conexao.cursor()
-        sql = "UPDATE empresas SET razao_social=%s, cnpj=%s, logradouro=%s, bairro=%s, n=%s, complemento=%s, cep=%s, municipio=%s, uf=%s, telefone=%s WHERE id=%s"
+        sql = "UPDATE empresas SET razao_social=%s, cnpj=%s, logradouro=%s, bairro=%s, n=%s, complemento=%s, cep=%s, municipio=%s, uf=%s, telefone=%s WHERE idEmpresa=%s"
         valores = (self.razao_social, self.cnpj, self.logradouro, self.bairro, self.n, self.complemento, self.cep, self.municipio, self.uf, self.telefone, empresa_id)
         cursor.execute(sql, valores)
         conexao.commit()
@@ -51,7 +51,7 @@ class Empresas:
         db = Database()
         conexao = db.conectar()
         cursor = conexao.cursor()
-        sql = "DELETE FROM empresas WHERE id=%s"
+        sql = "DELETE FROM empresas WHERE idEmpresa=%s"
         cursor.execute(sql, (empresa_id,))
         conexao.commit()
         print("Empresa deletada com sucesso!")

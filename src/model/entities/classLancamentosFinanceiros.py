@@ -49,7 +49,7 @@ class LancamentosFinanceiros:
         db = Database()
         conexao = db.conectar()
         cursor = conexao.cursor()
-        sql = "DELETE FROM lancamentosfinanceiros WHERE id=%s"
+        sql = "DELETE FROM lancamentosfinanceiros WHERE idLancamentoFinanceiro=%s"
         cursor.execute(sql, (lancamento_id,))
         conexao.commit()
         print("Lançamento financeiro deletado com sucesso!")

@@ -45,7 +45,7 @@ class Pessoas:
         db = Database()
         conexao = db.conectar()
         cursor = conexao.cursor()
-        sql = "UPDATE pessoas SET razao_social=%s, idTipoCadastro=%s, idTipoPessoa=%s, cnpj_cpf=%s, logradouro=%s, bairro=%s, n=%s, complemento=%s, cep=%s, municipio=%s, uf=%s, telefone=%s WHERE id=%s"
+        sql = "UPDATE pessoas SET razao_social=%s, idTipoCadastro=%s, idTipoPessoa=%s, cnpj_cpf=%s, logradouro=%s, bairro=%s, n=%s, complemento=%s, cep=%s, municipio=%s, uf=%s, telefone=%s WHERE idPessoas=%s"
         valores = (self.razao_social, self.tipo_cadastro, self.tipo_pessoa, self.cnpj_cpf, self.logradouro,
                    self.bairro, self.n, self.complemento, self.cep, self.municipio, self.uf, self.telefone, pessoa_id)
         cursor.execute(sql, valores)
@@ -58,7 +58,7 @@ class Pessoas:
         db = Database()
         conexao = db.conectar()
         cursor = conexao.cursor()
-        sql = "DELETE FROM pessoas WHERE id=%s"
+        sql = "DELETE FROM pessoas WHERE idPessoas=%s"
         cursor.execute(sql, (pessoa_id,))
         conexao.commit()
         print("Pessoa deletada com sucesso!")
