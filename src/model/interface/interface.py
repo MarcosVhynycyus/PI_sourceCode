@@ -70,7 +70,7 @@ class Interface:
     @staticmethod
     def main():
         while True:
-            curses.wrapper(Interface.main_menu)
+            #curses.wrapper(Interface.main_menu)
             escolha = curses.wrapper(Interface.main_menu)
 
             match escolha:
@@ -147,7 +147,7 @@ class Interface:
     @staticmethod
     def main_menu_empresas():
         while True:
-            curses.wrapper(Interface.menu_empresas)
+            #curses.wrapper(Interface.menu_empresas)
             escolha = curses.wrapper(Interface.menu_empresas)
 
             if escolha == 1:
@@ -235,7 +235,7 @@ class Interface:
     @staticmethod
     def main_menu_pessoas():
         while True:
-            curses.wrapper(Interface.menu_pessoas)
+            #curses.wrapper(Interface.menu_pessoas)
             escolha = curses.wrapper(Interface.menu_pessoas)
 
             if escolha == 1:
@@ -320,7 +320,7 @@ class Interface:
     @staticmethod
     def main_menu_financeiro():
         while True:
-            curses.wrapper(Interface.menu_financeiro)
+            #curses.wrapper(Interface.menu_financeiro)
             escolha = curses.wrapper(Interface.menu_financeiro)
 
             if escolha == 1:
